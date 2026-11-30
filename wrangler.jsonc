@@ -1,0 +1,6 @@
+{
+    "name": "waitlist",
+    "main": "worker.js",
+    "compatibility_date": "2026-11-29",
+    "keep_vars": true
+}
