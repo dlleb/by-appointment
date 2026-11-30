@@ -171,10 +171,24 @@ export default {
 
             return response;
 
-        } catch {
-            return json({
-                error: "waitlist currently unavailable"
-            }, 503);
-        }
-    }
-};
+      } catch (error) {
+    console.error("Waitlist diagnostic", {
+        apiKeyPresent: Boolean(env.CAL_API_KEY),
+        errorType: error.name,
+        reason: [
+            "Missing secret",
+            "Cal API error",
+            "Unexpected response",
+            "Unexpected registration",
+            "Incomplete pagination",
+            "Repeated cursor",
+            "Too many pages"
+        ].includes(error.message)
+            ? error.message
+            : "Unexpected runtime error"
+    });
+
+    return json({
+        error: "waitlist currently unavailable"
+    }, 503);
+}
