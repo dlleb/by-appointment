@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="the artist is present, by appointment.">
+  <title>the artist is present, by appointment.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d63388'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..500&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* Site colors and typography */
+    :root {
+      --accent: #d63388;
+      color-scheme: dark;
+      background: #080808;
+      color: #efefed;
+      font-family: "Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+      font-stretch: 110%;
+      font-weight: 400;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Page layout */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: clamp(24px,6vw,72px);
+    }
+
+    main {
+      align-self: center;
+      text-align: center;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    /* Title and subtitle */
+    h1 {
+      color: var(--accent);
+      font-size: clamp(1.9rem,5.7vw,4.6rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+      font-weight: 400;
+      font-stretch: 125%;
+      text-wrap: balance;
+      margin: 0;
+      text-transform: lowercase;
+    }
+
+    p.subtitle {
+      font-stretch: 125%;
+      font-size: clamp(1rem,2.7vw,1.5rem);
+      letter-spacing: -.015em;
+      margin: 1.5rem 0 3.5rem;
+      color: var(--accent);
+      text-transform: lowercase;
+    }
+
+    /* Appointment button */
+    a.booking,span.booking {
+      display: inline-flex;
+      min-height: 52px;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 15px 22px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: .91rem;
+      line-height: 1.2;
+      transition: background .16s,color .16s;
+      text-transform: lowercase;
+    }
+
+    a.booking:hover {
+      background: var(--accent);
+      color: #080808;
+    }
+
+    a.booking:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    span.booking {
+      opacity: .5;
+    }
+
+    /* Footer disclaimer */
+    footer {
+      text-align: center;
+      font-size: .72rem;
+      letter-spacing: .05em;
+      color: #a0a09d;
+    }
+
+    /* Public waitlist */
+    .waitlist {
+      width: 100%;
+      max-width: 420px;
+      margin: 3.5rem auto 0;
+      text-align: left;
+      font-size: .8rem;
+    }
+
+    .waitlist h2 {
+      color: var(--accent);
+      font-size: .85rem;
+      font-weight: 400;
+      margin: 0 0 1rem;
+    }
+
+    .waitlist ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid #303030;
+    }
+
+    .waitlist li {
+      display: grid;
+      grid-template-columns: 2.5ch minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 1rem;
+      padding: .85rem 0;
+      border-bottom: 1px solid #303030;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .waitlist .position,
+    .waitlist .status,
+    .waitlist .empty {
+      color: #aaa;
+    }
+
+    .waitlist .status {
+      font-size: .72rem;
+    }
+
+    .waitlist .empty {
+      margin: 0;
+      padding: .85rem 0;
+      border-top: 1px solid #303030;
+      border-bottom: 1px solid #303030;
+    }
+
+    /* Booking notice */
+    #notice {
+      font-size: .8rem;
+      color: #aaa;
+      margin-top: 3.5rem;
+      line-height: 1.7;
+      text-transform: lowercase;
+    }
+
+    footer p {
+      margin: 0 auto 1rem;
+      max-width: 34rem;
+      line-height: 1.6;
+      text-transform: lowercase;
+    }
+
+    [hidden] {
+      display: none!important;
+    }
+
+    /* Accessibility: respect reduced-motion preferences */
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none!important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>the artist is present,</h1>
+    <p class="subtitle">by appointment.</p>
+
+    <!-- Appointment booking link -->
+    <a class="booking" href="https://cal.com/the-artist-is-present">request appointment <span aria-hidden="true">↗</span></a>
+
+    <!-- Anonymous public register of unconfirmed requests -->
+    <section class="waitlist" aria-labelledby="waitlist-heading">
+      <h2 id="waitlist-heading">current waitlist</h2>
+      <ol id="waitlist-entries" hidden></ol>
+      <p class="empty" id="waitlist-empty">waitlist not yet published.</p>
+    </section>
+
+    <p id="notice">
+      availability is limited.<br>
+      all appointments are subject to approval.<br>pending requests are displayed anonymously.
+    </p>
+  </main>
+
+  <footer>
+    <p>submission of a request does not guarantee the presence of the artist.</p>
+  </footer>
+  <script>
+    // Public endpoint for the anonymous waitlist.
+    const waitlistUrl = "https://waitlist.davidl6592.workers.dev/waitlist";
+    const entries = document.getElementById("waitlist-entries");
+    const empty = document.getElementById("waitlist-empty");
+
+    async function refreshWaitlist() {
+      try {
+        const response = await fetch(waitlistUrl, { cache: "no-store" });
+        if (!response.ok) throw new Error("Register unavailable");
+        const data = await response.json();
+        if (!Array.isArray(data.requests)) throw new Error("Invalid register");
+
+        const rows = data.requests.map((ticket, index) => {
+          const row = document.createElement("li");
+          const position = document.createElement("span");
+          position.className = "position";
+          position.textContent = String(index + 1).padStart(2, "0");
+          const request = document.createElement("span");
+          request.textContent = `request ${ticket.id}`;
+          const status = document.createElement("span");
+          status.className = "status";
+          status.textContent = ticket.status === "waitlisted" ? "waitlisted" : "pending approval";
+          row.append(position, request, status);
+          return row;
+        });
+
+        entries.replaceChildren(...rows);
+        entries.hidden = rows.length === 0;
+        empty.hidden = rows.length > 0;
+        empty.textContent = "no pending requests.";
+      } catch {
+        entries.replaceChildren();
+        entries.hidden = true;
+        empty.hidden = false;
+        empty.textContent = "waitlist currently unavailable.";
+      }
+    }
+
+    // Refresh every five seconds while the tab is visible; avoid overlapping requests.
+    let refreshing = false;
+    async function poll() {
+      if (document.hidden || refreshing) return;
+      refreshing = true;
+      try { await refreshWaitlist(); } finally { refreshing = false; }
+    }
+    poll();
+    setInterval(poll, 5_000);
+    document.addEventListener("visibilitychange", poll);
+  </script>
+</body>
+</html>
