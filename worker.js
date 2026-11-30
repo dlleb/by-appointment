@@ -62,7 +62,7 @@ async function readRegister(env) {
                 Authorization: `Bearer ${env.CAL_API_KEY}`,
                 Accept: "application/json"
             },
-            redirect: "error"
+            redirect: "manual"
         });
 
         if (!response.ok) {
