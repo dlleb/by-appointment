@@ -133,7 +133,7 @@
 
     .waitlist li {
       display: grid;
-      grid-template-columns: 2.5ch minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: baseline;
       gap: 1rem;
       padding: .85rem 0;
@@ -141,7 +141,10 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .waitlist .position,
+    .waitlist .position {
+      color: #efefed;
+    }
+
     .waitlist .status,
     .waitlist .empty {
       color: #aaa;
@@ -227,13 +230,11 @@
           const row = document.createElement("li");
           const position = document.createElement("span");
           position.className = "position";
-          position.textContent = String(index + 1).padStart(2, "0");
-          const request = document.createElement("span");
-          request.textContent = `request ${ticket.id}`;
+          position.textContent = String(index + 1).padStart(3, "0");
           const status = document.createElement("span");
           status.className = "status";
           status.textContent = ticket.status === "waitlisted" ? "waitlisted" : "pending approval";
-          row.append(position, request, status);
+          row.append(position, status);
           return row;
         });
 
